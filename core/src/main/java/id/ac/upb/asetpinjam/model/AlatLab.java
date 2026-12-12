@@ -1,6 +1,8 @@
 package id.ac.upb.asetpinjam.model;
 
-/** Minggu 3: alat laboratorium. Laboratorium tidak boleh kosong; risiko tidak boleh null. */
+import id.ac.upb.asetpinjam.config.Varian;
+
+/** Minggu 4: alat laboratorium.*/
 public class AlatLab extends Aset {
 
     private String laboratorium;
@@ -8,6 +10,7 @@ public class AlatLab extends Aset {
 
     public AlatLab(String kode, String nama, String laboratorium, TingkatRisiko tingkatRisiko) {
         super(kode, nama);
+
         if (laboratorium == null || laboratorium.trim().isEmpty()) {
             throw new IllegalArgumentException("Laboratorium tidak boleh kosong");
         }
@@ -33,5 +36,14 @@ public class AlatLab extends Aset {
 @Override
 public JenisAset getJenis() {
     return JenisAset.ALAT_LAB;
+}
+
+@Override
+public long hitungDenda(int hariTerlambat) {
+    if (hariTerlambat < 0) {
+        throw new IllegalArgumentException("Hari terlambat tidak boleh negatif");
+    }
+
+    return (long) hariTerlambat * 4 * Varian.aktif().dendaPerHari;
 }
 }

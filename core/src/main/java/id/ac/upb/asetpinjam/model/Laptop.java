@@ -1,6 +1,9 @@
+
 package id.ac.upb.asetpinjam.model;
 
-/** Minggu 3: aset berupa laptop. Spesifikasi dan nomor inventaris tidak boleh kosong. */
+import id.ac.upb.asetpinjam.config.Varian;
+
+/** Minggu 3: aset berupa laptop. */
 public class Laptop extends Aset {
 
     private String spesifikasi;
@@ -10,10 +13,11 @@ public class Laptop extends Aset {
         super(kode, nama);
 
         if (spesifikasi == null || spesifikasi.trim().isEmpty()) {
-            throw new IllegalArgumentException("Spesifikasi tidak boleh kosong");    
+            throw new IllegalArgumentException("Spesifikasi tidak boleh kosong");
         }
+
         if (nomorInventaris == null || nomorInventaris.trim().isEmpty()) {
-            throw new IllegalArgumentException("Nomor invertaris tidak boleh kosong");
+            throw new IllegalArgumentException("Nomor inventaris tidak boleh kosong");
         }
 
         this.spesifikasi = spesifikasi;
@@ -27,10 +31,18 @@ public class Laptop extends Aset {
     public String getNomorInventaris() {
         return nomorInventaris;
     }
-    
+
     @Override
     public JenisAset getJenis() {
         return JenisAset.LAPTOP;
     }
-}
 
+    @Override
+    public long hitungDenda(int hariTerlambat) {
+        if (hariTerlambat < 0) {
+            throw new IllegalArgumentException("Hari terlambat tidak boleh negatif");
+        }
+
+        return (long) hariTerlambat * 2 * Varian.aktif().dendaPerHari;
+    }
+}
