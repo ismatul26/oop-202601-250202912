@@ -12,7 +12,23 @@ import id.ac.upb.asetpinjam.model.Aset;
 public class DendaProgresif implements AturanDenda {
 
     @Override
-    public long hitung(Aset aset, int hariTerlambat) {
-        throw new UnsupportedOperationException("TODO minggu 5: DendaProgresif.hitung");
+public long hitung(Aset aset, int hariTerlambat) {
+
+    if (hariTerlambat < 0) {
+        throw new IllegalArgumentException("Hari terlambat tidak boleh negatif");
     }
+
+    if (hariTerlambat == 0) {
+        return 0;
+    }
+
+    long dendaFlat = aset.hitungDenda(hariTerlambat);
+    long dendaHarian = aset.hitungDenda(1);
+
+    long tambahan = dendaHarian
+            * hariTerlambat
+            * hariTerlambat / 30;
+
+    return dendaFlat + tambahan;
+}
 }
